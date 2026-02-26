@@ -1,0 +1,9 @@
+# Utils Directory
+
+Place your utility functions and helper methods here.
+
+Example utilities:
+- formatDate.ts
+- validateEmail.ts
+- api.ts
+- constants.ts

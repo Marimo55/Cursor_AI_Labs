@@ -1,0 +1,8 @@
+# Types Directory
+
+Place your TypeScript type definitions and interfaces here.
+
+Example types:
+- user.ts
+- api.ts
+- common.ts

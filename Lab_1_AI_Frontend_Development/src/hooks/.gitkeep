@@ -1,0 +1,9 @@
+# Hooks Directory
+
+Place your custom React hooks here.
+
+Example hooks:
+- useAuth.ts
+- useLocalStorage.ts
+- useFetch.ts
+- useDebounce.ts

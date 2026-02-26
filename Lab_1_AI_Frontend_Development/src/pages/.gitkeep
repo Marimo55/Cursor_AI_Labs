@@ -1,0 +1,8 @@
+# Pages Directory
+
+Place your page-level components here. Each page typically represents a route in your application.
+
+Example structure:
+- Home.tsx
+- About.tsx
+- Dashboard.tsx
