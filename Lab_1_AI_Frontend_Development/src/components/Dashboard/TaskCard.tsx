@@ -7,7 +7,6 @@ import type { TaskCardProps, TaskStatus } from "../../types/task";
  */
 export const TaskCard = ({
   task,
-  onStatusChange,
   onEdit,
   onDelete,
   className = "",
@@ -34,12 +33,6 @@ export const TaskCard = ({
     "in-progress": "In Progress",
     review: "In Review",
     completed: "Completed",
-  };
-
-  const handleStatusChange = (newStatus: TaskStatus) => {
-    if (onStatusChange) {
-      onStatusChange(task.id, newStatus);
-    }
   };
 
   const getInitials = (name: string) => {

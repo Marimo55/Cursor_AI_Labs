@@ -1,6 +1,7 @@
 # React + TypeScript + Vite + Tailwind CSS
 
 A modern React application built with TypeScript, Vite, and Tailwind CSS.
+Project deployed with Netlify. Available here -> https://idyllic-tiramisu-b9e828.netlify.app/
 
 ## Tech Stack
 
