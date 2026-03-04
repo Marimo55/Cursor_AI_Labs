@@ -1,0 +1,138 @@
+{
+  "dashboard": {
+    "title": "CI/CD Pipeline Performance",
+    "tags": ["cicd", "devops", "performance"],
+    "timezone": "browser",
+    "panels": [
+      {
+        "id": 1,
+        "title": "Pipeline Duration",
+        "type": "graph",
+        "targets": [
+          {
+            "expr": "github_workflow_run_duration_seconds",
+            "legendFormat": "{{ workflow }}"
+          }
+        ],
+        "yaxes": [
+          {
+            "format": "s",
+            "label": "Duration"
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "title": "Cache Hit Rate",
+        "type": "gauge",
+        "targets": [
+          {
+            "expr": "rate(cache_hits_total[5m]) / rate(cache_requests_total[5m]) * 100"
+          }
+        ],
+        "thresholds": [
+          {
+            "value": 70,
+            "color": "red"
+          },
+          {
+            "value": 85,
+            "color": "yellow"
+          },
+          {
+            "value": 95,
+            "color": "green"
+          }
+        ]
+      },
+      {
+        "id": 3,
+        "title": "Deployment Success Rate",
+        "type": "stat",
+        "targets": [
+          {
+            "expr": "sum(rate(github_workflow_run_conclusion{conclusion=\"success\"}[1h])) / sum(rate(github_workflow_run_conclusion[1h])) * 100"
+          }
+        ]
+      },
+      {
+        "id": 4,
+        "title": "API Response Time (p95)",
+        "type": "graph",
+        "targets": [
+          {
+            "expr": "histogram_quantile(0.95, rate(http_request_duration_seconds_bucket[5m]))",
+            "legendFormat": "p95"
+          }
+        ]
+      },
+      {
+        "id": 5,
+        "title": "Error Rate",
+        "type": "graph",
+        "targets": [
+          {
+            "expr": "rate(http_requests_total{status=~\"5..\"}[5m]) * 100",
+            "legendFormat": "5xx errors"
+          }
+        ]
+      },
+      {
+        "id": 6,
+        "title": "Active Deployments",
+        "type": "stat",
+        "targets": [
+          {
+            "expr": "count(up{job=~\"api|worker\"} == 1)"
+          }
+        ]
+      },
+      {
+        "id": 7,
+        "title": "Test Execution Time",
+        "type": "graph",
+        "targets": [
+          {
+            "expr": "github_workflow_job_duration_seconds{job=~\".*test.*\"}",
+            "legendFormat": "{{ job }}"
+          }
+        ]
+      },
+      {
+        "id": 8,
+        "title": "Security Vulnerabilities",
+        "type": "stat",
+        "targets": [
+          {
+            "expr": "sum(security_vulnerabilities_total) by (severity)"
+          }
+        ]
+      },
+      {
+        "id": 9,
+        "title": "Rollback Count",
+        "type": "stat",
+        "targets": [
+          {
+            "expr": "increase(rollback_total[24h])"
+          }
+        ]
+      },
+      {
+        "id": 10,
+        "title": "Health Check Status",
+        "type": "stat",
+        "targets": [
+          {
+            "expr": "probe_success"
+          }
+        ]
+      }
+    ],
+    "refresh": "30s",
+    "time": {
+      "from": "now-6h",
+      "to": "now"
+    }
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "name": "qa-automation-system",
+  "version": "1.0.0",
+  "description": "Comprehensive QA Automation System",
+  "main": "index.js",
+  "scripts": {
+    "test": "jest --coverage",
+    "test:watch": "jest --watch",
+    "test:ui": "playwright test",
+    "lint": "eslint src/ --ext .js,.jsx,.ts,.tsx --format html --output-file reports/eslint-report.html",
+    "lint:fix": "eslint src/ --ext .js,.jsx,.ts,.tsx --fix",
+    "lint:json": "eslint src/ --ext .js,.jsx,.ts,.tsx --format json --output-file reports/eslint-report.json",
+    "complexity": "plato -r -d reports/complexity src/",
+    "security": "npm audit --json > reports/npm-audit.json",
+    "performance": "k6 run tests/performance/load_test.js",
+    "qa:all": "npm run lint && npm run test && npm run security",
+    "dashboard": "node scripts/generate-dashboard.js",
+    "serve:dashboard": "http-server reports/dashboard -p 8080"
+  },
+  "keywords": [
+    "qa",
+    "automation",
+    "testing",
+    "quality"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@playwright/test": "^1.40.1",
+    "@types/jest": "^29.5.11",
+    "@types/node": "^20.10.6",
+    "@typescript-eslint/eslint-plugin": "^6.17.0",
+    "@typescript-eslint/parser": "^6.17.0",
+    "eslint": "^8.56.0",
+    "eslint-config-airbnb-base": "^15.0.0",
+    "eslint-plugin-import": "^2.29.1",
+    "eslint-plugin-jest": "^27.6.1",
+    "eslint-plugin-security": "^2.1.0",
+    "jest": "^29.7.0",
+    "jest-html-reporter": "^3.10.2",
+    "plato": "^1.7.0",
+    "typescript": "^5.3.3"
+  },
+  "dependencies": {
+    "axios": "^1.6.5",
+    "chart.js": "^4.4.1",
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2",
+    "http-server": "^14.1.1"
+  }
+}

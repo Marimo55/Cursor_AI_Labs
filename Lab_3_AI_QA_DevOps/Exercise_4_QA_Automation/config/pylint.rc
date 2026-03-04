@@ -1,0 +1,60 @@
+[MASTER]
+jobs=4
+persistent=yes
+suggestion-mode=yes
+unsafe-load-any-extension=no
+
+[MESSAGES CONTROL]
+disable=C0111,  # missing-docstring
+        C0103,  # invalid-name
+        R0903,  # too-few-public-methods
+        R0913,  # too-many-arguments
+        W0212,  # protected-access
+        C0330,  # bad-continuation
+        C0326   # bad-whitespace
+
+[REPORTS]
+output-format=text
+reports=yes
+evaluation=10.0 - ((float(5 * error + warning + refactor + convention) / statement) * 10)
+score=yes
+
+[REFACTORING]
+max-nested-blocks=5
+never-returning-functions=sys.exit
+
+[BASIC]
+good-names=i,j,k,ex,Run,_,id,db
+bad-names=foo,bar,baz,toto,tutu,tata
+include-naming-hint=no
+
+[FORMAT]
+max-line-length=100
+indent-string='    '
+indent-after-paren=4
+expected-line-ending-format=LF
+
+[DESIGN]
+max-args=7
+max-attributes=10
+max-bool-expr=5
+max-branches=15
+max-locals=20
+max-parents=7
+max-public-methods=25
+max-returns=6
+max-statements=50
+min-public-methods=1
+
+[CLASSES]
+defining-attr-methods=__init__,__new__,setUp
+exclude-protected=_asdict,_fields,_replace,_source,_make
+valid-classmethod-first-arg=cls
+valid-metaclass-classmethod-first-arg=mcs
+
+[IMPORTS]
+allow-wildcard-with-all=no
+analyse-fallback-blocks=no
+
+[EXCEPTIONS]
+overgeneral-exceptions=Exception

@@ -1,0 +1,91 @@
+name: Baseline CI/CD Pipeline (Unoptimized)
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-and-test:
+    name: Build and Test (Sequential)
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+      
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+      
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      
+      # No caching - install from scratch every time
+      - name: Install Node.js dependencies
+        run: npm install
+        working-directory: Exercise_3_CI_CD_Optimization
+      
+      - name: Install Python dependencies
+        run: pip install -r requirements.txt
+        working-directory: Exercise_3_CI_CD_Optimization
+      
+      # Sequential test execution
+      - name: Run Node.js unit tests
+        run: npm run test:unit
+        working-directory: Exercise_3_CI_CD_Optimization
+      
+      - name: Run Node.js integration tests
+        run: npm run test:integration
+        working-directory: Exercise_3_CI_CD_Optimization
+      
+      - name: Run Python unit tests
+        run: pytest tests/unit
+        working-directory: Exercise_3_CI_CD_Optimization
+      
+      - name: Run linting
+        run: npm run lint
+        working-directory: Exercise_3_CI_CD_Optimization
+      
+      # No security scanning
+      
+      # Basic Docker build without layer caching
+      - name: Build Docker image - API
+        run: docker build -f docker/Dockerfile.api -t myapp-api:latest .
+        working-directory: Exercise_3_CI_CD_Optimization
+      
+      - name: Build Docker image - Worker
+        run: docker build -f docker/Dockerfile.worker -t myapp-worker:latest .
+        working-directory: Exercise_3_CI_CD_Optimization
+  
+  deploy:
+    name: Deploy (Basic)
+    needs: build-and-test
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+      
+      - name: Deploy to production
+        run: |
+          echo "Deploying to production..."
+          echo "No health checks"
+          echo "No rollback mechanism"
+          echo "Deployment complete"
+      
+      # No notifications
+      # No monitoring
+      # No health checks
+
+# Estimated total time: ~12 minutes
+# - Dependency installation: ~3m 20s
+# - Test execution: ~6m 40s (sequential)
+# - Docker builds: ~2m 30s
+# - No caching overhead
+# - No parallel execution
